@@ -1,24 +1,23 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Teacher.Protos; // from proto
+using Teacher.Protos;
 
-namespace Teacher.Controllers
+namespace MyApp.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class TeacherController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class TeacherController : ControllerBase
+    private readonly StudentGRPC.StudentGRPCClient _grpcClient;
+
+    public TeacherController(StudentGRPC.StudentGRPCClient grpcClient)
     {
-        private readonly StudentGRPC.StudentGRPCClient _studentClient;
+        _grpcClient = grpcClient;
+    }
 
-        // ✅ Inject the generated gRPC client directly
-        public TeacherController(StudentGRPC.StudentGRPCClient studentClient)
-        {
-            _studentClient = studentClient;
-        }
-
-        [HttpGet]
-        public async Task<StudentReply> Get()
-        {
-            return await _studentClient.GetOneStudentAsync(new StudentRequest { RollNo = "1" });
-        }
+    [HttpGet("{rollNo}")]
+    public async Task<StudentReply> GetStudent(string rollNo)
+    {
+        var response = await _grpcClient.GetOneStudentAsync(new StudentRequest { RollNo = rollNo });
+        return response;
     }
 }

@@ -13,7 +13,7 @@ namespace Student.GRPCService
         {
             var response = new StudentReply
             {
-                Name = "John Doe",
+                Name = "John Doe Student",
                 RollNo = "20ECA48"
             };
             return Task.FromResult(response);

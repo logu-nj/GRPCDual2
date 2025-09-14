@@ -1,0 +1,18 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Teacher.Protos";
+
+package student;
+
+service StudentGRPC {
+  rpc GetOneStudent (StudentRequest) returns (StudentReply);
+}
+
+message StudentRequest {
+  string rollNo = 1;
+}
+
+message StudentReply {
+  string name = 1;
+  string rollNo = 2;
+}

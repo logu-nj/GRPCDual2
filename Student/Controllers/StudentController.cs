@@ -1,13 +1,23 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Student.Protos;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+namespace MyApp.Controllers;
 
-namespace Student.Controllers
+[ApiController]
+[Route("api/[controller]")]
+public class StudentController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class StudentController : ControllerBase
-    {
+    private readonly StudentGRPC.StudentGRPCClient _grpcClient;
 
+    public StudentController(StudentGRPC.StudentGRPCClient grpcClient)
+    {
+        _grpcClient = grpcClient;
+    }
+
+    [HttpGet("{rollNo}")]
+    public async Task<StudentReply> GetStudent(string rollNo)
+    {
+        var response = await _grpcClient.GetOneStudentAsync(new StudentRequest { RollNo = rollNo });
+        return response;
     }
 }
